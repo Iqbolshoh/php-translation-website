@@ -33,7 +33,7 @@ $translations = [
         "tj" => "Бале"
     ],
     "no" => [
-        "uz" => "Yo‘q",
+        "uz" => "Yöq",
         "en" => "No",
         "ru" => "Нет",
         "tj" => "Не"
@@ -57,19 +57,19 @@ $translations = [
         "tj" => "Шаби хуш"
     ],
     "welcome" => [
-        "uz" => "Xush kelibsiz",
+        "uz" => "Xuş kelibsiz",
         "en" => "Welcome",
         "ru" => "Добро пожаловать",
         "tj" => "Хуш омадед"
     ],
     "sorry" => [
-        "uz" => "Kechirasiz",
+        "uz" => "Keçirasiz",
         "en" => "Sorry",
         "ru" => "Извините",
         "tj" => "Бубахшед"
     ],
     "excuse_me" => [
-        "uz" => "Kechirasiz",
+        "uz" => "Keçirasiz",
         "en" => "Excuse me",
         "ru" => "Простите",
         "tj" => "Маъзур бошед"
@@ -87,7 +87,7 @@ $translations = [
         "tj" => "Номи ман ..."
     ],
     "nice_to_meet_you" => [
-        "uz" => "Tanishganimdan xursandman",
+        "uz" => "Tanişganimdan xursandman",
         "en" => "Nice to meet you",
         "ru" => "Приятно познакомиться",
         "tj" => "Шодам аз шиносоӣ"
@@ -105,7 +105,7 @@ $translations = [
         "tj" => "Кумак кунед"
     ],
     "stop" => [
-        "uz" => "To‘xta",
+        "uz" => "Töxta",
         "en" => "Stop",
         "ru" => "Стоп",
         "tj" => "Ист"
@@ -147,7 +147,7 @@ $translations = [
         "tj" => "Пул"
     ],
     "friend" => [
-        "uz" => "Do‘st",
+        "uz" => "Döst",
         "en" => "Friend",
         "ru" => "Друг",
         "tj" => "Дӯст"
@@ -165,13 +165,13 @@ $translations = [
         "tj" => "Мактаб"
     ],
     "teacher" => [
-        "uz" => "O‘qituvchi",
+        "uz" => "Öqituvçi",
         "en" => "Teacher",
         "ru" => "Учитель",
         "tj" => "Муаллим"
     ],
     "student" => [
-        "uz" => "O‘quvchi",
+        "uz" => "Öquvçi",
         "en" => "Student",
         "ru" => "Ученик",
         "tj" => "Шогирд"
@@ -183,7 +183,7 @@ $translations = [
         "tj" => "Китоб"
     ],
     "pen" => [
-        "uz" => "Ruchka",
+        "uz" => "Ruçka",
         "en" => "Pen",
         "ru" => "Ручка",
         "tj" => "Қалам"
@@ -201,7 +201,7 @@ $translations = [
         "tj" => "Телефон"
     ],
     "city" => [
-        "uz" => "Shahar",
+        "uz" => "Şahar",
         "en" => "City",
         "ru" => "Город",
         "tj" => "Шаҳр"
@@ -219,7 +219,7 @@ $translations = [
         "tj" => "Хона"
     ],
     "car" => [
-        "uz" => "Mashina",
+        "uz" => "Maşina",
         "en" => "Car",
         "ru" => "Машина",
         "tj" => "Мошин"
@@ -249,13 +249,13 @@ $translations = [
         "tj" => "Беморхона"
     ],
     "doctor" => [
-        "uz" => "Shifokor",
+        "uz" => "Şifokor",
         "en" => "Doctor",
         "ru" => "Доктор",
         "tj" => "Табиб"
     ],
     "nurse" => [
-        "uz" => "Hamshira",
+        "uz" => "Hamşira",
         "en" => "Nurse",
         "ru" => "Медсестра",
         "tj" => "Парастор"
@@ -279,7 +279,7 @@ $translations = [
         "tj" => "Меҳмонхона"
     ],
     "job" => [
-        "uz" => "Ish",
+        "uz" => "Iş",
         "en" => "Job",
         "ru" => "Работа",
         "tj" => "Кор"
@@ -297,7 +297,7 @@ $translations = [
         "tj" => "Илми компютер"
     ],
     "teacher_room" => [
-        "uz" => "O‘qituvchilar xonasi",
+        "uz" => "Öqituvçilar xonasi",
         "en" => "Teacher's room",
         "ru" => "Учительская",
         "tj" => "Ҳуҷраи муаллим"
@@ -315,13 +315,13 @@ $translations = [
         "tj" => "Тиреза"
     ],
     "door" => [
-        "uz" => "Eshik",
+        "uz" => "Eşik",
         "en" => "Door",
         "ru" => "Дверь",
         "tj" => "Дара"
     ],
     "sun" => [
-        "uz" => "Quyosh",
+        "uz" => "Quyoş",
         "en" => "Sun",
         "ru" => "Солнце",
         "tj" => "Офтоб"
