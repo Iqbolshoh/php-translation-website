@@ -7,7 +7,7 @@
     <title>PHP Translation Website</title>
     <link rel="stylesheet" href="./src/css/styles.css" />
     <!-- Toastr CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -52,13 +52,14 @@
     <!-- jQuery (required for Toastr) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <!-- Toastr JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.1.4/toastr.min.js"></script>
     <script>
         // Configure Toastr options
         toastr.options = {
             closeButton: true,
             progressBar: true,
-            positionClass: "toast-top-right",
+            // Bottom on phones so the toast never covers the title and the pickers.
+            positionClass: window.matchMedia("(max-width: 600px)").matches ? "toast-bottom-center" : "toast-top-right",
             timeOut: "3000",
             preventDuplicates: true
         };
@@ -93,59 +94,78 @@
         lang1.value = "en";
         lang2.value = "uz";
 
-        let data = {
-            lang1: lang1.value,
-            lang2: lang2.value
-        };
+        // Last confirmed value of each select, used to swap the two languages.
+        const previous = { lang1: lang1.value, lang2: lang2.value };
+        // Only the newest request may draw the lists (fast changes can answer out of order).
+        let requestId = 0;
 
-        function updateLanguages(triggeredFrom = null) {
-            data.lang1 = lang1.value;
-            data.lang2 = lang2.value;
+        function updateLanguages() {
+            previous.lang1 = lang1.value;
+            previous.lang2 = lang2.value;
 
             lang1Name.textContent = langs[lang1.value];
             lang2Name.textContent = langs[lang2.value];
-            loadTranslations();
+            loadTranslations(lang1.value, lang2.value);
         }
 
-        function loadTranslations() {
+        function makeItem(text) {
+            const li = document.createElement('li');
+            li.className = 'word-item';
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.textContent = text ?? '';
+            li.appendChild(span);
+            return li;
+        }
+
+        // Give each pair of rows the same height so a wrapped phrase never shifts the columns apart.
+        function alignRows() {
+            const left = text1.children;
+            const right = text2.children;
+            for (let i = 0; i < left.length && i < right.length; i++) {
+                left[i].style.minHeight = '';
+                right[i].style.minHeight = '';
+            }
+            for (let i = 0; i < left.length && i < right.length; i++) {
+                const height = Math.max(left[i].offsetHeight, right[i].offsetHeight);
+                left[i].style.minHeight = height + 'px';
+                right[i].style.minHeight = height + 'px';
+            }
+        }
+
+        function loadTranslations(code1, code2) {
+            const id = ++requestId;
+
             fetch('translations.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: JSON.stringify({ lang1: code1, lang2: code2 }),
             })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-                    return response.json();
-                })
+                .then(response => response.json().catch(() => {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }))
                 .then(result => {
+                    if (id !== requestId) {
+                        return;
+                    }
                     if (result.success === true) {
                         text1.textContent = '';
                         text2.textContent = '';
 
                         result.data.forEach(word => {
-                            let word1 = word[lang1.value];
-                            let word2 = word[lang2.value];
-
-                            const li1 = document.createElement('li');
-                            const li2 = document.createElement('li');
-
-                            li1.className = 'word-item';
-                            li2.className = 'word-item';
-
-                            li1.innerHTML = `<span class="word">${word1}</span>`;
-                            li2.innerHTML = `<span class="word">${word2}</span>`;
-
-                            text1.appendChild(li1);
-                            text2.appendChild(li2);
+                            text1.appendChild(makeItem(word[code1]));
+                            text2.appendChild(makeItem(word[code2]));
                         });
+                        alignRows();
                         toastr.success(result.message, 'Success');
                     } else {
-                        toastr.error(result.messag, 'Error');
+                        toastr.error(result.message || 'Unknown error', 'Error');
                     }
                 })
                 .catch(error => {
+                    if (id !== requestId) {
+                        return;
+                    }
                     console.error('Error:', error);
                     toastr.error(`Failed to fetch translations: ${error.message}`, 'Error');
                 });
@@ -153,26 +173,19 @@
 
         function swapLanguages(triggeredFrom) {
             if (triggeredFrom === "lang1") {
-                lang2.value = lang1.previousValue;
-            } else if (triggeredFrom === "lang2") {
-                lang1.value = lang2.previousValue;
+                lang2.value = previous.lang1;
+            } else {
+                lang1.value = previous.lang2;
             }
             toastr.info('Languages swapped', 'Swap');
             updateLanguages();
         }
 
-        lang1.addEventListener("focus", () => {
-            lang1.previousValue = lang1.value;
-        });
-        lang2.addEventListener("focus", () => {
-            lang2.previousValue = lang2.value;
-        });
-
         lang1.addEventListener('change', () => {
             if (lang1.value === lang2.value) {
                 swapLanguages("lang1");
             } else {
-                updateLanguages("lang1");
+                updateLanguages();
             }
         });
 
@@ -180,9 +193,19 @@
             if (lang1.value === lang2.value) {
                 swapLanguages("lang2");
             } else {
-                updateLanguages("lang2");
+                updateLanguages();
             }
         });
+
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(alignRows, 150);
+        });
+        // Web fonts change the text width, so measure again once they are ready.
+        if (document.fonts) {
+            document.fonts.ready.then(alignRows);
+        }
 
         updateLanguages();
     </script>

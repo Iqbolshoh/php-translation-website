@@ -30,9 +30,11 @@
 - 🔤 **Four languages** — English, Русский, Özbekça and Тоҷикӣ, any pair in either direction.
 - 📚 **Built-in dictionary** of 61 words and phrases: greetings, people, places, nature and more.
 - 🔁 **Automatic swap** — choose the language that is already on the other side and the two columns trade places.
-- 🔔 **Toastr notifications** for loaded translations, swaps and errors.
-- ⚡ **JSON API** — a single `translations.php` endpoint with language-code validation.
-- 🎨 **Two-column layout** with blue and orange cards.
+- 🔔 **Toastr notifications** for loaded translations, swaps and errors (at the bottom on phones).
+- ⚡ **JSON API** — a single `translations.php` endpoint that accepts only `POST`, validates the language codes and answers errors with a 4xx status.
+- 🎨 **Two-column layout** with blue and orange cards; each pair of rows keeps the same height, so a long phrase never pushes the columns out of line.
+- 📱 **Responsive** — both columns stay side by side on a 390 px phone.
+- 🛡️ **Safe output** — phrases are inserted as plain text, never as HTML.
 - 🪶 **No database, no build step** — copy the folder and run `php -S`.
 
 ## 📸 Screenshots
@@ -96,7 +98,14 @@ Content-Type: application/json
 }
 ```
 
-Language codes: `en`, `ru`, `uz`, `tj`. An unknown code or a missing parameter returns `{"success": false, "message": "..."}`.
+Language codes: `en`, `ru`, `uz`, `tj`.
+
+| Case | Status | Message |
+| --- | --- | --- |
+| Success | `200` | `Translations retrieved successfully` |
+| Missing parameter or body is not a JSON object | `400` | `Invalid request. Please provide all parameters.` |
+| Unknown or non-string language code | `400` | `Invalid language codes provided.` |
+| Any method other than `POST` | `405` | `Only POST requests are allowed.` |
 
 ## 🗂 Structure
 
