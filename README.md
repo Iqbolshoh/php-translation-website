@@ -27,7 +27,7 @@
 
 ## ✨ Features
 
-- 🔤 **Four languages** — English, Русский, O'zbekcha and Тоҷикӣ, any pair in either direction.
+- 🔤 **Four languages** — English, Русский, Özbekça and Тоҷикӣ, any pair in either direction.
 - 📚 **Built-in dictionary** of 61 words and phrases: greetings, people, places, nature and more.
 - 🔁 **Automatic swap** — choose the language that is already on the other side and the two columns trade places.
 - 🔔 **Toastr notifications** for loaded translations, swaps and errors.
